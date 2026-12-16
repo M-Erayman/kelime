@@ -50,12 +50,15 @@
         return;
       }
       var store = 'https://play.google.com/store/apps/details?id=com.kararsizpulsar.kelime';
+      // Düğme (dokunuşla): uygulama yoksa Play Store açılır.
       var intent = 'intent://katil/' + code + '#Intent;scheme=kelime;package=com.kararsizpulsar.kelime;' +
         'S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
       document.getElementById('code').textContent = code;
       document.getElementById('open').href = intent;
       document.getElementById('valid').hidden = false;
-      location.href = intent;
+      // Sayfa açılır açılmaz deneme: Chrome dokunuş olmadan uygulamayı açmayıp yedek adrese gidebildiği için
+      // burada Play Store yedeği yok; açılmazsa sayfa ve düğme kalır.
+      location.href = 'intent://katil/' + code + '#Intent;scheme=kelime;end';
     })();
   </script>
 </body>

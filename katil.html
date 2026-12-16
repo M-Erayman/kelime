@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Kelime · Grup testine katıl</title>
+  <!--
+    Grup testi davet linki: https://m-erayman.github.io/kelime/katil.html?kod=K7M2QX
+    Uygulamadaki inviteLink() bu adresi paylaşır (kelime-app/src/app/core/group-quiz.service.ts). Sayfa sunucuya
+    bağlanmaz; yalnızca kodu okuyup uygulamayı kelime://katil/KOD ile açar (AndroidManifest.xml'deki intent-filter).
+    Uygulama yüklü değilse Play Store açılır.
+  -->
+  <style>
+    body { margin: 0; background: #f4f0e6; color: #1d2126; font: 16px/1.5 system-ui, sans-serif;
+           display: grid; place-items: center; min-height: 100vh; }
+    main { max-width: 22rem; padding: 2rem 1.5rem; text-align: center; }
+    h1 { font-size: 1.5rem; margin: 0 0 .5rem; }
+    p { color: #676b72; }
+    .code { font-size: 2.25rem; font-weight: 700; letter-spacing: .3em; margin: 1.25rem 0; color: #1f6f6b; }
+    a.button { display: block; padding: .9rem 1rem; border-radius: .9rem; background: #1f6f6b; color: #fff;
+               text-decoration: none; font-weight: 600; }
+    [hidden] { display: none !important; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #131518; color: #ece8df; }
+      p { color: #9aa0a8; }
+      .code { color: #6cc3bd; }
+      a.button { background: #6cc3bd; color: #0f1a19; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Grup testine davet</h1>
+    <div id="valid" hidden>
+      <p>Testi Kelime uygulamasında, diğerleriyle aynı anda çözeceksin.</p>
+      <div class="code" id="code"></div>
+      <a class="button" id="open" href="#">Uygulamada aç</a>
+      <p>Uygulama açılmazsa Kelime'de <b>Test</b> sekmesindeki <b>Koda katıl</b> düğmesine bu kodu yaz.</p>
+    </div>
+    <p id="invalid" hidden>Davet linki eksik ya da hatalı. Linki gönderen kişiden kodu iste; Kelime'de
+      <b>Test › Koda katıl</b> ile girebilirsin.</p>
+  </main>
+  <script>
+    (function () {
+      var raw = new URLSearchParams(location.search).get('kod') || location.hash.replace('#', '');
+      var code = (raw || '').replace(/[^0-9a-z]/gi, '').toUpperCase();
+      if (!/^[A-Z0-9]{6}$/.test(code)) {
+        document.getElementById('invalid').hidden = false;
+        return;
+      }
+      var store = 'https://play.google.com/store/apps/details?id=com.kararsizpulsar.kelime';
+      var intent = 'intent://katil/' + code + '#Intent;scheme=kelime;package=com.kararsizpulsar.kelime;' +
+        'S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+      document.getElementById('code').textContent = code;
+      document.getElementById('open').href = intent;
+      document.getElementById('valid').hidden = false;
+      location.href = intent;
+    })();
+  </script>
+</body>
+</html>
